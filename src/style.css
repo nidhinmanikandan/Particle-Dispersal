@@ -80,6 +80,7 @@ body {
   margin: 0 auto;
 }
 .scene-head {
+
   display: flex;
   justify-content: space-between;
   align-items: end;
@@ -1189,8 +1190,13 @@ body {
   inset: 0 0 auto;
   z-index: 4;
   padding: clamp(56px, 9vh, 88px) clamp(32px, 8vw, 110px) 0 64px;
+  flex-direction: column;
   align-items: flex-start;
   pointer-events: none;
+}
+.scene-status {
+  margin-top: 12px;
+  text-align: left;
 }
 .viewer-footer {
   position: absolute;
@@ -1204,12 +1210,12 @@ body {
 .editor-panel {
   position: fixed;
   z-index: 6;
-  top: clamp(125px, 18vh, 155px);
-  right: clamp(12px, 2.5vw, 36px);
+  top: 64px;
+  right: 14px;
   display: flex;
   flex-direction: column;
   width: min(360px, calc(100vw - 24px));
-  max-height: calc(100vh - 180px);
+  max-height: calc(100vh - 144px);
   overflow: hidden;
   border: 1px solid #26302e;
   background: rgba(5, 8, 8, 0.94);
@@ -1233,6 +1239,7 @@ body {
   color: #b9c5c2;
 }
 .editor-collapse {
+  padding-top: -32;
   padding: 5px 7px;
   border: 1px solid #35403e;
   background: transparent;
@@ -1248,13 +1255,18 @@ body {
   color: #d9fff6;
 }
 .editor-panel-content {
+  flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: #35403e transparent;
 }
 .editor-panel.collapsed .editor-panel-header {
   border-bottom: 0;
+}
+.editor-panel.collapsed {
+  width: min(220px, calc(100vw - 24px));
 }
 .editor-panel.collapsed .editor-panel-content {
   display: none;
@@ -1358,10 +1370,10 @@ body {
     top: 42px;
   }
   .editor-panel {
-    top: 120px;
+    top: 32px;
     right: 10px;
     width: min(340px, calc(100vw - 20px));
-    max-height: calc(100vh - 140px);
+    max-height: calc(100vh - 112px);
   }
   .viewer-footer {
     right: 12px;
@@ -1373,6 +1385,13 @@ body {
 .scene-head > div:first-child {
   transform: translateX(-24px);
 }
+.scene-head > .scene-status {
+  transform: translateX(-24px);
+}
+.bottom-left,
+.bottom-right {
+  bottom: 40px;
+}
 .view-controls {
   top: auto;
   right: auto;
@@ -1382,6 +1401,9 @@ body {
 }
 @media (max-width: 650px) {
   .scene-head > div:first-child {
+    transform: translateX(-8px);
+  }
+  .scene-head > .scene-status {
     transform: translateX(-8px);
   }
   .view-controls {
