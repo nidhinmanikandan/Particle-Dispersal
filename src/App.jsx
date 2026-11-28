@@ -457,6 +457,7 @@ export default function App() {
   const [embedCode, setEmbedCode] = useState("");
   const [copyLabel, setCopyLabel] = useState("COPY CODE");
   const [includeTracking, setIncludeTracking] = useState(false);
+  const [editorCollapsed, setEditorCollapsed] = useState(false);
   const settingsRef = useRef({ density, depth, motion, isPaused, hudOn });
   useEffect(() => {
     settingsRef.current = { density, depth, motion, isPaused, hudOn };
@@ -973,35 +974,22 @@ export default function App() {
 
   return (
     <main className="app-shell">
-      <header className="topbar">
-        <div className="brand">
-          <span className="brand-mark">✳</span>
-          <span>
-            FIELD<span className="muted"> / </span>STUDIES
-          </span>
-          <small>PARTICLE RESEARCH UNIT</small>
-        </div>
-        <div className="top-meta">
-          <span className="live-dot" /> LIVE SIMULATION{" "}
-          <span className="divider-v" /> WEBGL / 01
-        </div>
-      </header>
       <section className="workspace">
-        <div className="scene-head">
-          <div>
-            <p className="eyebrow">IMAGE → SPATIAL DATA</p>
-            <h1>
-              Particle <em>observatory</em>
-            </h1>
-          </div>
-          <div className="scene-status">
-            <span className="status-square" /> SYSTEM ONLINE
-            <br />
-            <small>{pointCount.toLocaleString()} POINTS GENERATED</small>
-          </div>
-        </div>
         <div className="viewer-frame">
           <div className="viewport" ref={mountRef}>
+            <div className="scene-head">
+              <div>
+                <p className="eyebrow">IMAGE → SPATIAL DATA</p>
+                <h1>
+                  Particle <em>observatory</em>
+                </h1>
+              </div>
+              <div className="scene-status">
+                <span className="status-square" /> SYSTEM ONLINE
+                <br />
+                <small>{pointCount.toLocaleString()} POINTS GENERATED</small>
+              </div>
+            </div>
             <svg className="hud-layer" ref={hudRef} aria-hidden="true">
               <path className="track-network" ref={connectionRef} />
               {Array.from({ length: TRACK_MARKER_COUNT }, (_, i) => (
@@ -1090,18 +1078,22 @@ export default function App() {
             <span>LOCAL RENDER / NO API</span>
           </div>
         </div>
-        {/* Export bar */}
-        <div className="export-bar">
-          <div className="export-bar-left">
-            <span className="export-bar-label">EMBED THIS ANIMATION</span>
-            <span className="export-bar-desc">Generate a self-contained HTML snippet — drop it on any website</span>
+        <aside className={`editor-panel ${editorCollapsed ? "collapsed" : ""}`}>
+          <div className="editor-panel-header">
+            <span className="editor-panel-title">FIELD CONTROLS</span>
+            <button
+              type="button"
+              className="editor-collapse"
+              onClick={() => setEditorCollapsed((collapsed) => !collapsed)}
+              aria-expanded={!editorCollapsed}
+              aria-controls="editor-panel-content"
+              aria-label={editorCollapsed ? "Expand editing options" : "Collapse editing options"}
+            >
+              {editorCollapsed ? "EXPAND +" : "COLLAPSE −"}
+            </button>
           </div>
-          <button className="export-btn" onClick={openExportModal} id="export-embed-btn">
-            <span className="export-btn-icon">⬡</span>
-            Export embed
-          </button>
-        </div>
-        <div className="lower-grid">
+          <div className="editor-panel-content" id="editor-panel-content">
+            <div className="lower-grid">
           <section className="panel source-panel">
             <div className="panel-title">
               <span>01 / INPUT SOURCE</span>
@@ -1248,14 +1240,19 @@ export default function App() {
               </button>
             </div>
           </section>
-        </div>
-        <footer className="page-footer">
-          <span>FIELD STUDIES © 2026</span>
-          <span>
-            GENERATIVE VISUAL SYSTEMS <i>•</i> EXPERIMENT 001
-          </span>
-          <span>BUILT WITH THREE.JS</span>
-        </footer>
+            </div>
+            <div className="export-bar">
+              <div className="export-bar-left">
+                <span className="export-bar-label">EMBED THIS ANIMATION</span>
+                <span className="export-bar-desc">Generate a self-contained HTML snippet — drop it on any website</span>
+              </div>
+              <button className="export-btn" onClick={openExportModal} id="export-embed-btn">
+                <span className="export-btn-icon">⬡</span>
+                Export embed
+              </button>
+            </div>
+          </div>
+        </aside>
       </section>
 
       {/* ── Export Modal ── */}
